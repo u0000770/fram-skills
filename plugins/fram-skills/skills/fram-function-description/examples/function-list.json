@@ -1,0 +1,208 @@
+{
+  "list_version": "f0.2",
+  "based_on_prototype": "p0.1",
+  "charter_version": "v0.2 (hypothetical example)",
+  "register_version": 2,
+  "granularity": "Medium: a task within a stage",
+  "scope_areas": ["returns desk", "shelving", "overdue handling", "damaged items"],
+  "charter_check": {
+    "objectives_answerable": "partly",
+    "scope_covered": "partly",
+    "note": "Damaged items have no functions, pending a charter change. The overdue notice rests on the analyst's own account.",
+    "decided_by": "analyst",
+    "date": "2026-10-29"
+  },
+  "functions": [
+    {
+      "id": "F01",
+      "from_prototype": "P01",
+      "name": "Scan returned items",
+      "description": "Each returned item is scanned so the system registers that it is back.",
+      "scope_area": "returns desk",
+      "foreground": true,
+      "performed_by": "Returns desk assistant",
+      "tier": "evidenced",
+      "support": [
+        {"source": "E002", "location": "section 2", "note": "Procedure says every item is scanned on return."},
+        {"source": "E003", "location": "00:04", "note": "Assistant describes scanning items in batches when the desk is busy."}
+      ],
+      "implied_reason": "",
+      "contradictions": ["E002 says each item is scanned individually; E003 describes scanning in batches."],
+      "disposition": "approved",
+      "disposition_reason": "",
+      "modified": false,
+      "change_note": "",
+      "verification": {"passed": true, "notes": ""},
+      "validation": {"status": "analyst-validated", "note": ""}
+    },
+    {
+      "id": "F02",
+      "from_prototype": "P02",
+      "name": "Check item condition",
+      "description": "The item is looked over for visible damage before it is accepted back.",
+      "scope_area": "returns desk",
+      "foreground": true,
+      "performed_by": "Returns desk assistant",
+      "tier": "evidenced",
+      "support": [
+        {"source": "E002", "location": "section 3", "note": "Procedure requires a visual check of every item."}
+      ],
+      "implied_reason": "",
+      "contradictions": [],
+      "disposition": "approved",
+      "disposition_reason": "",
+      "modified": false,
+      "change_note": "",
+      "verification": {"passed": true, "notes": ""},
+      "validation": {"status": "not-validated", "note": "The analyst has not seen condition checks done, so cannot confirm them. The only evidence is the procedure."}
+    },
+    {
+      "id": "F03",
+      "from_prototype": "P03",
+      "name": "Clear the loan record",
+      "description": "The borrower's loan is closed in the system once the item is scanned in.",
+      "scope_area": "returns desk",
+      "foreground": true,
+      "performed_by": "Library management system",
+      "tier": "evidenced",
+      "support": [
+        {"source": "E001", "location": "section 4", "note": "Policy says a loan ends when the item is returned."},
+        {"source": "E004", "location": "sheet 'returns', column 'status'", "note": "Log shows loans changing to closed at scan time."}
+      ],
+      "implied_reason": "",
+      "contradictions": [],
+      "disposition": "approved",
+      "disposition_reason": "",
+      "modified": false,
+      "change_note": "",
+      "verification": {"passed": true, "notes": "Considered merging with F01. Kept separate because the system does it, not the assistant (analyst decision)."},
+      "validation": {"status": "analyst-validated", "note": ""}
+    },
+    {
+      "id": "F04",
+      "from_prototype": "P04",
+      "name": "Sort items for shelving",
+      "description": "Returned items are sorted into trolleys by shelf area.",
+      "scope_area": "shelving",
+      "foreground": true,
+      "performed_by": "Returns desk assistant",
+      "tier": "evidenced",
+      "support": [
+        {"source": "E003", "location": "00:12", "note": "Assistant describes sorting into trolleys between queues."}
+      ],
+      "implied_reason": "",
+      "contradictions": [],
+      "disposition": "approved",
+      "disposition_reason": "",
+      "modified": false,
+      "change_note": "",
+      "verification": {"passed": true, "notes": ""},
+      "validation": {"status": "analyst-validated", "note": ""}
+    },
+    {
+      "id": "F05",
+      "from_prototype": "P05",
+      "name": "Re-shelve items",
+      "description": "Sorted items are returned to their shelf positions.",
+      "scope_area": "shelving",
+      "foreground": true,
+      "performed_by": "Shelving assistant",
+      "tier": "evidenced",
+      "support": [
+        {"source": "E002", "location": "section 5", "note": "Procedure says items are re-shelved within a set time."},
+        {"source": "E003", "location": "00:15", "note": "Assistant says trolleys are collected by the shelving team."}
+      ],
+      "implied_reason": "",
+      "contradictions": [],
+      "disposition": "approved",
+      "disposition_reason": "",
+      "modified": false,
+      "change_note": "",
+      "verification": {"passed": true, "notes": ""},
+      "validation": {"status": "analyst-validated", "note": ""}
+    },
+    {
+      "id": "F06",
+      "from_prototype": "P06",
+      "name": "Calculate the overdue fine",
+      "description": "A fine is worked out for items returned after the due date.",
+      "scope_area": "overdue handling",
+      "foreground": true,
+      "performed_by": "Library management system",
+      "tier": "evidenced",
+      "support": [
+        {"source": "E001", "location": "section 6", "note": "Policy sets the fine rate and the maximum."}
+      ],
+      "implied_reason": "",
+      "contradictions": [],
+      "disposition": "approved",
+      "disposition_reason": "",
+      "modified": false,
+      "change_note": "",
+      "verification": {"passed": true, "notes": ""},
+      "validation": {"status": "analyst-validated", "note": ""}
+    },
+    {
+      "id": "F07",
+      "from_prototype": "P07",
+      "name": "Notify the borrower of an overdue item",
+      "description": "The borrower is told that an item is overdue or that a fine is due.",
+      "scope_area": "overdue handling",
+      "foreground": true,
+      "performed_by": "Circulation team",
+      "tier": "evidenced",
+      "support": [
+        {"source": "E005", "location": "analyst statement, 2026-10-29", "note": "Analyst states that overdue notices are emailed by the circulation team."}
+      ],
+      "implied_reason": "Inferred in the prototype from a reference in E001 section 6.",
+      "contradictions": [],
+      "disposition": "approved",
+      "disposition_reason": "",
+      "modified": true,
+      "change_note": "Was inferred in the prototype. Now supported by the analyst's own account (E005), registered during verification (difference D01).",
+      "verification": {"passed": true, "notes": ""},
+      "validation": {"status": "analyst-validated", "note": ""}
+    },
+    {
+      "id": "F08",
+      "from_prototype": null,
+      "name": "Collect full trolleys for shelving",
+      "description": "The shelving team takes full trolleys from the desk at set times.",
+      "scope_area": "shelving",
+      "foreground": true,
+      "performed_by": "Shelving assistant",
+      "tier": "evidenced",
+      "support": [
+        {"source": "E003", "location": "00:16", "note": "Assistant says the shelving team takes full trolleys from the desk at set times."}
+      ],
+      "implied_reason": "",
+      "contradictions": [],
+      "disposition": "approved",
+      "disposition_reason": "",
+      "modified": true,
+      "change_note": "Added after the first second pass (difference D02). Not in the prototype.",
+      "verification": {"passed": true, "notes": ""},
+      "validation": {"status": "analyst-validated", "note": ""}
+    }
+  ],
+  "accepted_limits": [
+    {
+      "id": "G01",
+      "about": "damaged items",
+      "description": "Damaged items: no source describes what happens to a returned item found to be damaged. The scope is to be narrowed by a charter change.",
+      "reason": "Damaged items are handled by a separate team."
+    },
+    {
+      "id": "G03",
+      "about": "Functions resting on one origin only",
+      "description": "F02, F04, F06, F07 and F08 are each described by one origin only.",
+      "reason": "Accepted for the prototype and carried forward."
+    },
+    {
+      "id": "G04",
+      "about": "Functions known only from documents",
+      "description": "F02 and F06 are known only from documents showing how the work is meant to be done. The planned interview with the returns desk assistant about them was not held.",
+      "reason": "The analyst chose to proceed without the interview."
+    }
+  ]
+}

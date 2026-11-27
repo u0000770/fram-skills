@@ -1,0 +1,14 @@
+{
+  "name": "fram-skills",
+  "description": "FRAM (Functional Resonance Analysis Method) skills for Claude, shared for learning and testing",
+  "owner": {
+    "name": "u0000770"
+  },
+  "plugins": [
+    {
+      "name": "fram-skills",
+      "source": "./plugins/fram-skills",
+      "description": "Ten skills that take an analyst through a FRAM analysis, from charter to consequences. Claude proposes, checks and records; the analyst decides."
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screening Skill Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: slides for safety engineers, read from the back of a room
+   IDEA a set of engineering briefing boards, one claim per board
+   PICTURE per slide: tiered hexagons, the skill chain, inputs to outputs, code glyphs, the tier ladder, the decision loop
+   COLOUR stone ground, white panels, black ink, brick for screening itself
+   TYPE Schibsted Grotesk 700 + 400, system sans as the offline fallback
+   LAYOUT fixed 1600 x 900 stage scaled to the screen; arrow keys, buttons, F for full screen */
+:root{color-scheme:light;--bg:#e7e4df;--panel:#ffffff;--ink:#141210;--mute:#5b5650;--rule:#cfcac3;--brick:#c8371e;--tint:#f4dcd6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#1d1b19;overflow:hidden}
+body{font-family:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink)}
+.stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:64px 88px 84px;display:none;flex-direction:column;gap:28px}
+.slide.on{display:flex}
+.foot{position:absolute;left:88px;right:88px;bottom:30px;display:flex;justify-content:space-between;font-size:18px;color:var(--mute);border-top:1px solid var(--rule);padding-top:12px}
+h1{font-size:96px;line-height:1.02;letter-spacing:-.025em;margin:0}
+h2{font-size:54px;line-height:1.06;letter-spacing:-.02em;margin:0;max-width:30ch}
+.lead{font-size:30px;line-height:1.35;margin:0;color:var(--mute);max-width:56ch}
+p{margin:0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
+.tag{display:inline-block;font-size:15px;font-weight:700;line-height:1;border:1.5px solid var(--ink);border-radius:4px;padding:4px 6px;margin-left:8px;vertical-align:3px;white-space:nowrap}
+.tag.a{border-style:dashed;color:var(--mute);border-color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:28px}
+.card b{display:block;font-size:30px;line-height:1.15;margin-bottom:10px}
+.card p{font-size:24px;line-height:1.4;color:var(--mute)}
+.band{background:var(--ink);color:var(--bg);border-radius:12px;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.band b{font-size:32px;line-height:1.2}
+.band p{font-size:22px;line-height:1.4;opacity:.8}
+/* slide 1 */
+.title{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center;flex:1}
+.title .lead{margin-top:28px}
+.title .by{margin-top:40px;font-size:22px;color:var(--mute)}
+/* slide 3 */
+.sits{display:grid;grid-template-columns:minmax(0,1fr) 64px 340px 64px minmax(0,1fr);align-items:center}
+.col h3,.io h3{font-size:20px;color:var(--mute);margin:0 0 12px;font-weight:700}
+.chips{display:flex;flex-direction:column;gap:10px}
+.chip{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:11px 16px;font-size:24px;font-weight:500}
+.chip.dim{color:var(--mute);background:transparent;border-style:dashed}
+.arrow{height:4px;background:var(--ink);position:relative;margin:0 6px}
+.arrow::after{content:'';position:absolute;right:-2px;top:-9px;border:11px solid transparent;border-left:16px solid var(--ink);border-right:0}
+.hero{background:var(--tint);border:3px solid var(--brick);border-radius:14px;padding:30px 28px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.hero b{font-size:40px;line-height:1.05}
+.hero span{font-size:24px;line-height:1.35}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:24px 28px}
+.box b{display:block;font-size:24px;margin-bottom:8px}
+.box p{font-size:22px;line-height:1.42;color:var(--mute)}
+/* slide 4 */
+.io{display:grid;grid-template-columns:minmax(0,1fr) 56px 330px 56px minmax(0,1fr);align-items:center;flex:1}
+.list{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.it{background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:8px 12px;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.it.req{border:2px solid var(--ink)}
+.it.hand{border:3px solid var(--brick)}
+.it small{display:block;font-size:16px;color:var(--mute)}
+.engine{background:var(--tint);border:3px solid var(--brick);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.engine b{font-size:36px}
+.engine div{font-size:19px;line-height:1.35;border-top:1px solid #e3b8ad;padding-top:10px}
+.engine div strong{display:block;font-size:19px}
+/* tables, slides 5 and 6 */
+table{border-collapse:collapse;width:100%;font-size:20px;line-height:1.3;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:9px 14px;border-bottom:1px solid var(--rule)}
+th{font-size:17px;color:var(--mute);background:#f3f1ee}
+td:first-child{font-weight:700}
+td.t{white-space:nowrap}
+.tight td{padding:8px 14px}
+.tight td:first-child{white-space:nowrap}
+tr.key td{background:var(--tint)}
+.small{font-size:20px;color:var(--mute);line-height:1.4}
+/* slide 7 */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;flex:1}
+.two .box h3{font-size:28px;margin:0 0 4px}
+.two .box .sub{font-size:20px;color:var(--mute);margin-bottom:14px}
+.code{display:grid;grid-template-columns:96px 64px minmax(0,1fr);align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--rule);font-size:22px}
+.code em{font-style:normal;font-weight:700;font-size:22px}
+.code svg{width:96px;height:44px}
+.vcode{grid-template-columns:64px minmax(0,1fr)}
+.warn{margin-top:14px;background:var(--tint);border-left:5px solid var(--brick);padding:12px 16px;font-size:21px;line-height:1.35}
+/* slide 8 */
+.tests{display:flex;gap:16px;align-items:center;font-size:22px}
+.tests span{background:var(--panel);border:1px solid var(--rule);border-radius:30px;padding:8px 18px;display:flex;gap:10px;align-items:center}
+.dot{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--ink);display:inline-block;flex:none}
+.dot.y{background:var(--ink)}
+.dot.n{background:transparent}
+.ladder{display:flex;flex-direction:column;gap:10px}
+.tier{display:grid;grid-template-columns:200px 120px minmax(0,1fr);align-items:center;gap:20px;border-radius:10px;padding:14px 22px;font-size:23px;line-height:1.3;background:var(--panel);border:1px solid var(--rule)}
+.tier b{font-size:32px}
+.tier .dots{display:flex;gap:8px}
+.tier.must{background:var(--brick);color:#fff;border-color:var(--brick)}
+.tier.must .dot{border-color:#fff}
+.tier.must .dot.y{background:#fff}
+.tier.should{border:3px solid var(--brick)}
+.tier.park{background:transparent;border-style:dashed;color:var(--mute)}
+/* slide 9 */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px;position:relative;margin-bottom:64px}
+.st{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:22px 20px;position:relative;min-height:250px}
+.st .n{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:21px;margin-bottom:14px}
+.st b{display:block;font-size:24px;line-height:1.2;margin-bottom:8px}
+.st p{font-size:19px;line-height:1.38;color:var(--mute)}
+.st.h{border:3px solid var(--brick);background:var(--tint)}
+.st.h .n{background:var(--brick)}
+.st:not(:last-child)::after{content:'';position:absolute;right:-30px;top:50%;border:10px solid transparent;border-left:15px solid var(--ink);border-right:0;transform:translateY(-50%)}
+.loop{position:absolute;left:50%;width:20.5%;top:calc(100% + 2px);height:30px;border:3px solid var(--brick);border-top:0;border-radius:0 0 18px 18px}
+.loop::before{content:'';position:absolute;left:-11px;top:-6px;border:9px solid transparent;border-bottom:13px solid var(--brick);border-top:0}
+.loop span{position:absolute;top:36px;left:50%;transform:translateX(-50%);font-size:20px;font-weight:700;color:var(--brick);white-space:nowrap}
+.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+/* slides 10 and 11: excerpts from SKILL.md */
+.peek{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+.codebox{background:#1d1b19;color:#ece8e2;border-radius:12px;padding:24px 28px 24px 8px;font:18px/1.62 ui-monospace,Menlo,Consolas,monospace}
+.ln{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;min-height:1.62em}
+.ln span{white-space:pre-wrap}
+.ln i,.nt i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--brick);color:#fff;font:700 16px/28px 'Schibsted Grotesk',system-ui,sans-serif;text-align:center;justify-self:center}
+.ln i:empty{background:none}
+.cm{color:#8f877e}.ky{color:#bdb5ab}.hd{color:#f07a5f;font-weight:700}
+.cap{font-size:17px;color:var(--mute);margin-top:10px}
+.notes{display:flex;flex-direction:column;gap:12px}
+.nt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.nt b{display:block;font-size:22px;line-height:1.2;margin-bottom:4px}
+.nt p{font-size:19px;line-height:1.38;color:var(--mute)}
+.wide{padding-left:28px}
+.wide .ln{grid-template-columns:minmax(0,1fr)}
+/* controls */
+.nav{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;opacity:0;transition:opacity .3s}
+.nav.show,.nav:hover,.nav:focus-within{opacity:1}
+.nav button{font:inherit;color:#fff;background:#3a3633;border:0;border-radius:6px;min-width:44px;min-height:40px;cursor:pointer}
+.nav button:focus-visible{outline:2px solid #fff}
+@media(prefers-reduced-motion:reduce){.nav{transition:none}}
+@media print{@page{size:1600px 900px;margin:0}html,body{background:none;overflow:visible;height:auto}.stage{position:static;transform:none!important}.slide{position:relative;display:flex;width:1600px;height:900px;break-after:page}.nav{display:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<section class="slide" aria-label="Title">
+<div class="title">
+<div>
+<h1>Screening: choosing where to look first</h1>
+<p class="lead">A step added between building a FRAM model and characterising its variability. It makes the choice of where to start visible, and leaves the decision with the analyst.</p>
+<p class="by"><code>fram-variability-screening</code> · used before Step 2 of Hollnagel (2012)</p>
+</div>
+<svg viewBox="0 0 600 600" role="img" aria-label="Functions sorted into Must, Should, Could and Would tiers" id="hexes"></svg>
+</div>
+</section>
+
+<section class="slide" aria-label="Purpose">
+<h2>A FRAM model has more functions than anyone can study in depth</h2>
+<p class="lead">Choosing where to start by feel hides the choice. Screening makes that choice visible.</p>
+<div class="cards">
+<div class="card"><b>Scores every function</b><p>How far its variability would travel (structure), and how likely it is to vary (potential).</p></div>
+<div class="card"><b>Proposes an order</b><p>Stated rules give an ordered Must / Should / Could / Would list.</p></div>
+<div class="card"><b>The analyst decides</b><p>Every entry is checked, and any function can be moved, with a reason.</p></div>
+</div>
+<div class="band"><b>The agreed list becomes the work plan for Step 2.</b><p>It does not characterise or aggregate variability. Its likely phenotypes are only prompts for the next step.</p></div>
+</section>
+
+<section class="slide" aria-label="Where it sits">
+<h2>An added step between building the model and studying its variability</h2>
+<div class="sits">
+<div class="col"><h3>Before it</h3><div class="chips"><div class="chip">Charter</div><div class="chip">Discovery</div><div class="chip">Verification</div><div class="chip">Description</div><div class="chip">Network diagram</div></div></div>
+<div class="arrow"></div>
+<div class="hero"><b>Screening</b><span>Agrees which functions to study first</span></div>
+<div class="arrow"></div>
+<div class="col"><h3>After it</h3><div class="chips"><div class="chip">Potential variability</div><div class="chip">Instantiation</div><div class="chip dim">Aggregation</div><div class="chip">Consequences</div></div></div>
+</div>
+<div class="split">
+<div class="box"><b>Not in the book</b><p>Hollnagel (2012) says variability is characterised for foreground functions and studied through instantiations, but gives no rule for ranking functions. The ranking rules are the skill's own screening heuristic, and every output says so.</p></div>
+<div class="box"><b>Where its files live</b><p><code>FRAM-&lt;name&gt;/05-screening/</code>, inside the one folder that holds the whole analysis.</p></div>
+</div>
+</section>
+
+<section class="slide" aria-label="Inputs and outputs">
+<h2>What goes in, what comes out</h2>
+<div class="io">
+<div>
+<h3>Required</h3>
+<div class="list">
+<div class="it req"><span>Network model<small>or descriptions + function list</small></span><span><span class="tag">JSON</span><span class="tag">HTML</span></span></div>
+<div class="it req"><span>Direction<small>forward or backward</small></span><span class="tag a">Answer</span></div>
+</div>
+<h3>Optional, for a fuller result</h3>
+<div class="list">
+<div class="it"><code>charter.md</code><span class="tag">MD</span></div>
+<div class="it"><code>function-list.json</code><span class="tag">JSON</span></div>
+<div class="it"><code>function-descriptions.json</code><span class="tag">JSON</span></div>
+<div class="it"><code>evidence-register.json</code><span class="tag">JSON</span></div>
+<div class="it"><span>Network <code>summary.md</code>, <code>decision-log.md</code></span><span class="tag">MD</span></div>
+</div>
+<h3>From the analyst, at run time</h3>
+<div class="it">Expectations first, scenario, gaps, windows, capacity</div>
+</div>
+<div class="arrow"></div>
+<div class="engine"><b>Screening</b>
+<div><strong>Script</strong>computes structure, applies the rules, checks the gate</div>
+<div><strong>Claude</strong>proposes potential, each with a stated basis</div>
+<div><strong>Analyst</strong>accepts or moves every function, with a reason</div>
+</div>
+<div class="arrow"></div>
+<div>
+<h3>The handoff</h3>
+<div class="list">
+<div class="it hand"><span><code>variability-worklist.json</code><small>read by potential variability, instantiation, consequences</small></span><span class="tag">JSON</span></div>
+</div>
+<h3>For people</h3>
+<div class="list">
+<div class="it"><code>variability-worklist.md</code><span class="tag">MD</span></div>
+<div class="it"><code>screening-summary.md</code><span class="tag">MD</span></div>
+<div class="it"><span><code>decision-log.md</code><small>shared, append only</small></span><span class="tag">MD</span></div>
+</div>
+<h3>Working and audit trail</h3>
+<div class="list">
+<div class="it"><span>windows, screen-model, structure, hints, scores</span><span class="tag">JSON</span></div>
+<div class="it"><span><code>screen_tools.py</code><small>beside the folder, never inside it</small></span><span class="tag">PY</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" aria-label="Inputs">
+<h2>What goes in</h2>
+<table class="tight">
+<thead><tr><th>Input</th><th>Type</th><th>From</th><th>Needed?</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>Network model or page</td><td class="t">JSON, HTML</td><td>Network diagram</td><td>One source required</td><td>The couplings: who feeds whom, as which aspect</td></tr>
+<tr><td>…or descriptions + list</td><td class="t">JSON</td><td>Description, Verification</td><td>Alternative</td><td>The script finds the couplings itself</td></tr>
+<tr><td>Direction</td><td class="t">Answer</td><td>Analyst or charter</td><td>Required</td><td>Forward or backward: the start point and the order</td></tr>
+<tr><td><code>charter.md</code></td><td class="t">Markdown</td><td>Charter</td><td>Optional</td><td>Direction, outcome of interest, capacity</td></tr>
+<tr><td><code>function-list.json</code></td><td class="t">JSON</td><td>Verification</td><td>Optional</td><td>Who performs each function; foreground or background</td></tr>
+<tr><td><code>function-descriptions.json</code></td><td class="t">JSON</td><td>Description</td><td>Optional</td><td>Control wording, Time items, gaps, inferred items</td></tr>
+<tr><td><code>evidence-register.json</code></td><td class="t">JSON</td><td>Discovery</td><td>Optional</td><td>Functions resting only on work as imagined, or on one source</td></tr>
+<tr><td>Network <code>summary.md</code></td><td class="t">Markdown</td><td>Network diagram</td><td>Optional</td><td>How couplings were found; loose ends</td></tr>
+<tr><td><code>decision-log.md</code></td><td class="t">Markdown</td><td>All skills</td><td>Optional</td><td>Earlier decisions, so they are not asked again</td></tr>
+<tr><td>The analyst</td><td class="t">Conversation</td><td>Run time</td><td>Asked</td><td>Expectations first, scenario, gaps, windows, capacity</td></tr>
+</tbody>
+</table>
+<p class="small">With only a network source and a direction, the output is labelled "structure-led: potential features proposed from wording, not confirmed from evidence".</p>
+</section>
+
+<section class="slide" aria-label="Outputs">
+<h2>What comes out</h2>
+<table>
+<thead><tr><th>File</th><th>Type</th><th>Purpose</th><th>Read by</th></tr></thead>
+<tbody>
+<tr class="key"><td><code>variability-worklist.json</code></td><td class="t">JSON</td><td><b>The handoff.</b> The agreed, ordered list: tier, reasons, scores, reach, likely phenotypes, dampers, confidence notes, the scenario, the rules and the gate decision</td><td>Potential variability, instantiation, consequences</td></tr>
+<tr><td><code>variability-worklist.md</code></td><td class="t">Markdown</td><td>The same list, readable by people</td><td>Analyst, reviewers</td></tr>
+<tr><td><code>screening-summary.md</code></td><td class="t">Markdown</td><td>Plain-language summary: the agreed list, reasons, what is set aside, assumptions, changes needed in the model</td><td>Sponsor, reviewers</td></tr>
+<tr><td><code>decision-log.md</code></td><td class="t">Markdown</td><td>Shared and append only: AI proposed · Human decision · Reason given, under "Gate G2a"</td><td>Every later skill, auditors</td></tr>
+<tr><td><code>windows.json</code></td><td class="t">JSON</td><td>Time windows the analyst confirmed</td><td>Screening itself</td></tr>
+<tr><td>Working files</td><td class="t">JSON</td><td>The model as read, the computed structure, what the script can see, and Claude's proposals with the analyst's decisions</td><td>Screening; the audit trail</td></tr>
+<tr><td><code>screen_tools.py</code></td><td class="t">Python</td><td>The deterministic script: computes structure, applies the rules, checks the gate</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="small">Input files are never edited. Problems found in them go to a "changes for the model owner" list in the summary.</p>
+</section>
+
+<section class="slide" aria-label="Structure and potential">
+<h2>Structure is computed; potential is proposed</h2>
+<div class="two">
+<div class="box"><h3>Structure</h3><p class="sub">Computed from the couplings, so it isn't argued with</p>
+<div class="code"><svg viewBox="0 0 96 44" aria-hidden="true" data-g="s1"></svg><em>S1</em><span>Fan-out: feeds two or more others</span></div>
+<div class="code"><svg viewBox="0 0 96 44" aria-hidden="true" data-g="s2"></svg><em>S2</em><span>Gate: its Output is a Precondition elsewhere</span></div>
+<div class="code"><svg viewBox="0 0 96 44" aria-hidden="true" data-g="s3"></svg><em>S3</em><span>Convergence: receives from two or more</span></div>
+<div class="code"><svg viewBox="0 0 96 44" aria-hidden="true" data-g="s4"></svg><em>S4</em><span>Long reach: Output used several cycles later</span></div>
+<div class="code"><svg viewBox="0 0 96 44" aria-hidden="true" data-g="r"></svg><em>Reach</em><span>How many functions lie downstream</span></div>
+</div>
+<div class="box"><h3>Potential</h3><p class="sub">Proposed, each with a stated basis</p>
+<div class="code vcode"><em>V1</em><span>Judgement as the Control</span></div>
+<div class="code vcode"><em>V2</em><span>Many people carry it out</span></div>
+<div class="code vcode"><em>V3</em><span>Time pressure</span></div>
+<div class="code vcode"><em>V4</em><span>Several people must coordinate</span></div>
+<div class="code vcode"><em>V5</em><span>An Input or Precondition is still a gap</span></div>
+<div class="code vcode"><em>V6</em><span>The model looks wrong here</span></div>
+<p class="warn">A code that rests only on Claude's assumption doesn't count until the analyst confirms it.</p>
+</div>
+</div>
+</section>
+
+<section class="slide" aria-label="Tiers">
+<h2>Three tests sort every function into a tier</h2>
+<div class="tests"><span><i class="dot y"></i>Has a structure code</span><span><i class="dot y"></i>Reach of 3 or more</span><span><i class="dot y"></i>Has a counted potential code</span></div>
+<div class="ladder">
+<div class="tier must"><b>Must</b><span class="dots"><i class="dot y"></i><i class="dot y"></i><i class="dot y"></i></span><span>Passes all three, and acts as a gate (S2) or has two or more structure codes</span></div>
+<div class="tier should"><b>Should</b><span class="dots"><i class="dot y"></i><i class="dot y"></i><i class="dot y"></i></span><span>Passes all three tests otherwise</span></div>
+<div class="tier"><b>Could</b><span class="dots">2 of 3</span><span>Fails one test, but has two or more potential codes</span></div>
+<div class="tier"><b>Would</b><span class="dots"></span><span>Everything else: studied if time allows</span></div>
+<div class="tier park"><b>Parked</b><span class="dots"></span><span>First in order only because nothing produces its Input, or never runs</span></div>
+</div>
+<p class="small">Within each tier, upstream functions come first, so incoming variability is characterised before the functions that receive it.</p>
+</section>
+
+<section class="slide" aria-label="The human-first part">
+<h2>The analyst speaks first and decides last</h2>
+<div class="flow">
+<div class="loop"><span>repeat until agreed</span></div>
+<div class="st h"><span class="n">1</span><b>Analyst first</b><p>Before anything computed is shown, the analyst says which functions they expect to vary most.</p></div>
+<div class="st"><span class="n">2</span><b>Compute and propose</b><p>The script computes structure; Claude proposes potential codes; the rules give tiers.</p></div>
+<div class="st"><span class="n">3</span><b>Compare</b><p>The analyst's answer is set against the computed list, with borderline cases named.</p></div>
+<div class="st h"><span class="n">4</span><b>Analyst decides</b><p>Each function is accepted or moved, with a reason in the analyst's own words.</p></div>
+<div class="st"><span class="n">5</span><b>Gate</b><p>The check script won't accept "agreed" while any function is pending. The decision is logged.</p></div>
+</div>
+<div class="close">
+<div class="box"><b>A low tier is not a finding</b><p>A function ranked low is not shown to be stable. It was simply not chosen for this round.</p></div>
+<div class="box"><b>The model is never edited</b><p>Problems found in the inputs go to a list of changes for the model owner.</p></div>
+</div>
+</section>
+
+<section class="slide" aria-label="Inside the skill">
+<h2>The human-first rule, as written in the skill</h2>
+<div class="peek">
+<div>
+<div class="codebox" role="img" aria-label="Excerpt from the screening skill's SKILL.md file: its name and description, then step 2 of its procedure">
+<div class="ln"><i></i><span class="cm">---</span></div>
+<div class="ln"><i>1</i><span><span class="ky">name:</span> "fram-variability-screening"</span></div>
+<div class="ln"><i></i><span><span class="ky">description:</span> "Screens a described FRAM model and produces</span></div>
+<div class="ln"><i></i><span>  an agreed, sequenced Must/Should/Could/Would list of</span></div>
+<div class="ln"><i></i><span>  functions to take into the variability analysis, with</span></div>
+<div class="ln"><i></i><span>  a worklist file for the next skill."</span></div>
+<div class="ln"><i></i><span class="cm">---</span></div>
+<div class="ln"><i></i><span class="cm">… purpose, roles, inputs and step 1 …</span></div>
+<div class="ln"><i>2</i><span class="hd">### 2. The analyst's own expectations first (human first)</span></div>
+<div class="ln"><i></i><span>Before showing anything computed, ask: "Which functions do</span></div>
+<div class="ln"><i></i><span>you expect to vary most, or to matter most if they vary,</span></div>
+<div class="ln"><i></i><span>and why?" Record the answer in their words.</span></div>
+<div class="ln"><i>3</i><span>Do not show your own list first; a computed ranking shown</span></div>
+<div class="ln"><i></i><span>early becomes the analyst's view by default.</span></div>
+<div class="ln"><i>4</i><span>Step 6 compares the two.</span></div>
+</div>
+<p class="cap">Excerpt from the skill's SKILL.md file. Line breaks added to fit the slide.</p>
+</div>
+<div class="notes">
+<div class="nt"><i>1</i><div><b>All Claude sees at first</b><p>Only the name and description, until a request matches. In effect, a scope statement.</p></div></div>
+<div class="nt"><i>2</i><div><b>A written procedure</b><p>A numbered step in plain English, reviewed like a work instruction rather than tested like code.</p></div></div>
+<div class="nt"><i>3</i><div><b>The rule comes with its reason</b><p>A ranking shown early becomes the analyst's view: automation bias, in one sentence.</p></div></div>
+<div class="nt"><i>4</i><div><b>Used, not just collected</b><p>The analyst's answer is later set against the computed list.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" aria-label="Failure modes">
+<h2>The skill carries its own failure-mode table</h2>
+<div class="codebox wide" role="img" aria-label="Excerpt from the screening skill's SKILL.md file: three rows of its common failure modes table">
+<div class="ln"><span class="hd">## Common failure modes</span></div>
+<div class="ln"><span> </span></div>
+<div class="ln"><span>| Failure | What to do instead |</span></div>
+<div class="ln"><span class="cm">|---|---|</span></div>
+<div class="ln"><span>| The computed list is shown before the analyst says what they expect | Ask step 2 first |</span></div>
+<div class="ln"><span>| A guess ("several markers") lifts a function's tier | Mark it `assumption`; it counts only once confirmed |</span></div>
+<div class="ln"><span>| A tier is changed because it "looks wrong" | Only the analyst moves a function, with a reason |</span></div>
+<div class="ln"><span class="cm">… four more rows …</span></div>
+</div>
+<p class="cap">Excerpt from the skill's SKILL.md file: three of its seven rows.</p>
+<div class="cards">
+<div class="card"><b>Anchoring</b><p>Row 1: the computed answer must not reach the analyst before their own view.</p></div>
+<div class="card"><b>Unsupported claims</b><p>Row 2: Claude's guess counts for nothing until the analyst confirms it.</p></div>
+<div class="card"><b>The AI overruling the human</b><p>Row 3: only the analyst moves a function, and must give a reason.</p></div>
+</div>
+</section>
+</div>
+<div class="nav" aria-label="Slide controls"><button id="prev" aria-label="Previous slide">&#8592;</button><button id="next" aria-label="Next slide">&#8594;</button><button id="full" aria-label="Full screen">F</button></div>
+<script>
+{
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const fit=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${s})`;};
+const foot=(n)=>`<div class="foot"><span>Screening · FRAM skills</span><span>${n} / ${slides.length}</span></div>`;
+slides.forEach((s,n)=>s.insertAdjacentHTML('beforeend',foot(n+1)));
+const show=n=>{i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));};
+const full=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
+document.getElementById('prev').addEventListener('click',()=>show(i-1));
+document.getElementById('next').addEventListener('click',()=>show(i+1));
+document.getElementById('full').addEventListener('click',full);
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1);}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1);}
+  else if(e.key==='Home')show(0);
+  else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F')full();
+});
+
+const hex=(cx,cy,r,cls)=>{const h=r*0.866;return `<polygon points="${cx-r},${cy} ${cx-r/2},${cy-h} ${cx+r/2},${cy-h} ${cx+r},${cy} ${cx+r/2},${cy+h} ${cx-r/2},${cy+h}" ${cls}/>`;};
+const rows=[['Must',2,'fill="#c8371e" stroke="#c8371e" stroke-width="3"'],['Should',3,'fill="#f4dcd6" stroke="#c8371e" stroke-width="4"'],['Could',4,'fill="#ffffff" stroke="#141210" stroke-width="2.5"'],['Would',6,'fill="none" stroke="#8a847d" stroke-width="2" stroke-dasharray="6 5"']];
+let svg='';
+rows.forEach((r,k)=>{const y=80+k*140;svg+=`<text x="0" y="${y+10}" font-size="30" font-weight="700" fill="#141210">${r[0]}</text>`;svg+=`<line x1="150" y1="${y+64}" x2="600" y2="${y+64}" stroke="#cfcac3" stroke-width="1.5"/>`;const n=r[1];for(let j=0;j<n;j++){const x=n>4?194+j*72:196+j*96;svg+=hex(x,y,n>4?31:40,r[2]);}});
+document.getElementById('hexes').innerHTML=svg;
+
+const ink='#141210',G={
+ s1:`<circle cx="16" cy="22" r="9" fill="${ink}"/><path d="M26 19L72 8M26 25L72 36" stroke="${ink}" stroke-width="2.5"/><circle cx="80" cy="8" r="7" fill="none" stroke="${ink}" stroke-width="2.5"/><circle cx="80" cy="36" r="7" fill="none" stroke="${ink}" stroke-width="2.5"/>`,
+ s2:`<circle cx="16" cy="22" r="9" fill="${ink}"/><path d="M26 22H62" stroke="${ink}" stroke-width="2.5"/><path d="M64 8V36" stroke="#c8371e" stroke-width="5"/><circle cx="82" cy="22" r="7" fill="none" stroke="${ink}" stroke-width="2.5"/>`,
+ s3:`<circle cx="16" cy="8" r="7" fill="none" stroke="${ink}" stroke-width="2.5"/><circle cx="16" cy="36" r="7" fill="none" stroke="${ink}" stroke-width="2.5"/><path d="M24 10L70 19M24 34L70 25" stroke="${ink}" stroke-width="2.5"/><circle cx="80" cy="22" r="9" fill="${ink}"/>`,
+ s4:`<circle cx="10" cy="22" r="8" fill="${ink}"/><path d="M20 22H78" stroke="${ink}" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="86" cy="22" r="7" fill="none" stroke="${ink}" stroke-width="2.5"/>`,
+ r:`<circle cx="10" cy="22" r="8" fill="${ink}"/><path d="M18 22H30M38 22H50M58 22H70" stroke="${ink}" stroke-width="2.5"/><circle cx="34" cy="22" r="4" fill="${ink}"/><circle cx="54" cy="22" r="4" fill="${ink}"/><circle cx="74" cy="22" r="4" fill="${ink}"/><circle cx="88" cy="22" r="4" fill="${ink}"/>`
+};
+document.querySelectorAll('svg[data-g]').forEach(s=>{s.innerHTML=G[s.dataset.g];});
+
+const nav=document.querySelector('.nav');let navT=0;
+addEventListener('mousemove',()=>{nav.classList.add('show');clearTimeout(navT);navT=setTimeout(()=>nav.classList.remove('show'),2500);});
+addEventListener('resize',fit);
+fit();show(0);
+}
+</script>
+</body>
+</html>

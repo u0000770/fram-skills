@@ -1,0 +1,880 @@
+{
+  "description_version": "d0.1",
+  "based_on_list": "f0.2",
+  "register_version": 2,
+  "functions": [
+    {
+      "function": "F01",
+      "status": "complete",
+      "analyst_complete": true,
+      "aspects": {
+        "input": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Item presented at returns desk",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E002",
+                  "location": "section 2",
+                  "note": "Procedure starts from an item being handed in."
+                },
+                {
+                  "source": "E003",
+                  "location": "00:04",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Item registered as returned",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E002",
+                  "location": "section 2",
+                  "note": ""
+                },
+                {
+                  "source": "E004",
+                  "location": "sheet 'returns', column 'status'",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "precondition": {
+          "state": "not_defined",
+          "reason": "No source describes anything that must be true before this starts."
+        },
+        "resource": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Barcode scanner",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E003",
+                  "location": "00:04",
+                  "note": ""
+                }
+              ],
+              "kind": "execution_condition"
+            },
+            {
+              "label": "Library management system available",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E004",
+                  "location": "sheet 'returns'",
+                  "note": ""
+                }
+              ],
+              "kind": "execution_condition"
+            }
+          ]
+        },
+        "control": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Returns desk procedure",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E002",
+                  "location": "section 2",
+                  "note": "Every item is scanned on return."
+                }
+              ]
+            }
+          ]
+        },
+        "time": {
+          "state": "not_defined",
+          "reason": "No source says when this must start or finish."
+        }
+      },
+      "open_items": [],
+      "rounds": [
+        {
+          "n": 1,
+          "proposal_summary": "Input, Output, scanner, system and procedure described from E002 and E003; Precondition and Time left undefined.",
+          "analyst_said": "Fine. Batch scanning is a variation, not part of the description.",
+          "reflection": "Left batch scanning out of the description and noted that it belongs to the later variability step. No other aspect depends on it.",
+          "changes": "No change."
+        }
+      ]
+    },
+    {
+      "function": "F02",
+      "status": "complete",
+      "analyst_complete": true,
+      "aspects": {
+        "input": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Item registered as returned",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E002",
+                  "location": "section 3",
+                  "note": "Condition check follows the scan."
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Item condition recorded",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E002",
+                  "location": "section 3",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "precondition": {
+          "state": "not_defined",
+          "reason": "No source describes anything that must be true before this starts."
+        },
+        "resource": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Competence to recognise damage",
+              "tier": "inferred",
+              "inferred_reason": "A visual check needs someone able to judge damage. No source says how this is learned.",
+              "support": [
+                {
+                  "source": "E002",
+                  "location": "section 3",
+                  "note": ""
+                }
+              ],
+              "kind": "execution_condition"
+            }
+          ]
+        },
+        "control": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Returns desk procedure",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E002",
+                  "location": "section 3",
+                  "note": "A visual check of every item."
+                }
+              ]
+            }
+          ]
+        },
+        "time": {
+          "state": "not_defined",
+          "reason": "No source says when this must start or finish."
+        }
+      },
+      "open_items": [],
+      "rounds": [
+        {
+          "n": 1,
+          "proposal_summary": "Input and Output from E002 section 3. Competence proposed as an inferred Resource.",
+          "analyst_said": "Competence matters here. We have had missed damage. I'd like what gives people that competence in the model.",
+          "reflection": "Kept it as an inferred Resource and recorded your wish. Nothing in the evidence describes how the competence is provided, so this is a candidate background function, not something I can describe.",
+          "changes": "Recorded 'Competence to recognise damage' as a state with no producer, and proposed a background function for the final check across functions."
+        }
+      ]
+    },
+    {
+      "function": "F03",
+      "status": "complete",
+      "analyst_complete": true,
+      "aspects": {
+        "input": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Item registered as returned",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E001",
+                  "location": "section 4",
+                  "note": ""
+                },
+                {
+                  "source": "E004",
+                  "location": "sheet 'returns', column 'status'",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Loan record closed",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E001",
+                  "location": "section 4",
+                  "note": ""
+                },
+                {
+                  "source": "E004",
+                  "location": "sheet 'returns', column 'status'",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "precondition": {
+          "state": "not_defined",
+          "reason": "No source describes anything that must be true before this starts."
+        },
+        "resource": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Library management system available",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E004",
+                  "location": "sheet 'returns'",
+                  "note": ""
+                }
+              ],
+              "kind": "execution_condition"
+            }
+          ]
+        },
+        "control": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Lending policy",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E001",
+                  "location": "section 4",
+                  "note": "A loan ends when the item is returned."
+                }
+              ]
+            }
+          ]
+        },
+        "time": {
+          "state": "not_defined",
+          "reason": "No source says when this must start or finish."
+        }
+      },
+      "open_items": [],
+      "rounds": [
+        {
+          "n": 1,
+          "proposal_summary": "All five aspects from E001 and E004; Precondition and Time undefined.",
+          "analyst_said": "Agreed.",
+          "reflection": "No questions. The Output is used by the fine calculation.",
+          "changes": "No change."
+        }
+      ]
+    },
+    {
+      "function": "F04",
+      "status": "complete",
+      "analyst_complete": true,
+      "aspects": {
+        "input": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Item registered as returned",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E003",
+                  "location": "00:12",
+                  "note": "Sorting follows scanning."
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Items sorted into trolleys by shelf area",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E003",
+                  "location": "00:12",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "precondition": {
+          "state": "not_defined",
+          "reason": "No source describes anything that must be true before this starts."
+        },
+        "resource": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Trolleys",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E003",
+                  "location": "00:12",
+                  "note": ""
+                }
+              ],
+              "kind": "execution_condition"
+            }
+          ]
+        },
+        "control": {
+          "state": "not_defined",
+          "reason": "No source says what governs how items are sorted."
+        },
+        "time": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Between queues at the desk",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E003",
+                  "location": "00:12",
+                  "note": "Sorting is done when no one is waiting."
+                }
+              ],
+              "timing": "other"
+            }
+          ]
+        }
+      },
+      "open_items": [],
+      "rounds": [
+        {
+          "n": 1,
+          "proposal_summary": "Input, Output, Trolleys and a Time condition from the interview; Control undefined.",
+          "analyst_said": "Agreed. There's no written rule for sorting.",
+          "reflection": "Confirmed Control stays 'not defined initially' and recorded your reason.",
+          "changes": "No change."
+        }
+      ]
+    },
+    {
+      "function": "F05",
+      "status": "complete",
+      "analyst_complete": true,
+      "aspects": {
+        "input": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Trolleys taken from desk",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E003",
+                  "location": "00:15",
+                  "note": ""
+                },
+                {
+                  "source": "E002",
+                  "location": "section 5",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Items back on shelf",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E002",
+                  "location": "section 5",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "precondition": {
+          "state": "not_defined",
+          "reason": "No source describes anything that must be true before this starts."
+        },
+        "resource": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Shelf position information",
+              "tier": "inferred",
+              "inferred_reason": "Re-shelving needs to know where each item belongs. No source says where this comes from.",
+              "support": [
+                {
+                  "source": "E002",
+                  "location": "section 5",
+                  "note": ""
+                }
+              ],
+              "kind": "execution_condition"
+            }
+          ]
+        },
+        "control": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Returns desk procedure",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E002",
+                  "location": "section 5",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "time": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Within the set re-shelving time",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E002",
+                  "location": "section 5",
+                  "note": "Items are re-shelved within a set time."
+                }
+              ],
+              "timing": "LFT"
+            }
+          ]
+        }
+      },
+      "open_items": [],
+      "rounds": [
+        {
+          "n": 1,
+          "proposal_summary": "Input from the interview, Output and Control from E002 section 5, a latest-finish time, and an inferred Resource.",
+          "analyst_said": "Shelf position information is just the shelf marks. Leave it as inferred.",
+          "reflection": "Kept it as inferred with your note. The set time is not given in either source, so the description names the condition and no figure.",
+          "changes": "No change."
+        }
+      ]
+    },
+    {
+      "function": "F06",
+      "status": "complete",
+      "analyst_complete": true,
+      "aspects": {
+        "input": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Loan record closed",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E001",
+                  "location": "section 6",
+                  "note": "Fines are worked out when the loan ends."
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Overdue fine calculated",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E001",
+                  "location": "section 6",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "precondition": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Item returned after due date",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E001",
+                  "location": "section 6",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "resource": {
+          "state": "not_defined",
+          "reason": "Nothing is described as used up by the calculation."
+        },
+        "control": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Lending policy",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E001",
+                  "location": "section 6",
+                  "note": "Sets the fine rate and maximum."
+                }
+              ]
+            }
+          ]
+        },
+        "time": {
+          "state": "not_defined",
+          "reason": "No source says when this must start or finish."
+        }
+      },
+      "open_items": [],
+      "rounds": [
+        {
+          "n": 1,
+          "proposal_summary": "Input, Precondition, Output and Control from E001 section 6.",
+          "analyst_said": "I wasn't sure whether 'returned after due date' starts the function or has to be true first.",
+          "reflection": "Explained the test: it does not start the function, because the closed loan record does, so it is a Precondition. You agreed.",
+          "changes": "No change."
+        }
+      ]
+    },
+    {
+      "function": "F07",
+      "status": "complete",
+      "analyst_complete": true,
+      "aspects": {
+        "input": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Overdue fine calculated",
+              "tier": "inferred",
+              "inferred_reason": "The analyst says notices are emailed. What starts the notice is not stated; the calculated fine is the likely trigger.",
+              "support": [
+                {
+                  "source": "E005",
+                  "location": "analyst statement, 2026-10-29",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Borrower informed of overdue item",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E005",
+                  "location": "analyst statement, 2026-10-29",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "precondition": {
+          "state": "not_defined",
+          "reason": "No source describes anything that must be true before this starts."
+        },
+        "resource": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Email system",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E005",
+                  "location": "analyst statement, 2026-10-29",
+                  "note": "Notices are emailed."
+                }
+              ],
+              "kind": "execution_condition"
+            }
+          ]
+        },
+        "control": {
+          "state": "not_defined",
+          "reason": "No source says what governs when notices are sent."
+        },
+        "time": {
+          "state": "not_defined",
+          "reason": "No source says when this must start or finish."
+        }
+      },
+      "open_items": [
+        {
+          "aspect": "control",
+          "note": "No source says what governs when overdue notices are sent. This is worth finding before the variability step.",
+          "disposition": "accepted",
+          "reason": "Analyst chose to complete the function now and pick this up when potential variability is looked at."
+        }
+      ],
+      "rounds": [
+        {
+          "n": 1,
+          "proposal_summary": "Output and Resource from the analyst's own account; Input inferred; the rest undefined.",
+          "analyst_said": "That is enough for now. Move on.",
+          "reflection": "Completed the function at your request. I had said Control and the trigger were thin, so both are recorded as left open and accepted. The whole function rests on your own account.",
+          "changes": "Open item recorded as accepted."
+        }
+      ]
+    },
+    {
+      "function": "F08",
+      "status": "complete",
+      "analyst_complete": true,
+      "aspects": {
+        "input": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Items sorted into trolleys by shelf area",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E003",
+                  "location": "00:16",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "output": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Trolleys taken from desk",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E003",
+                  "location": "00:16",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        "precondition": {
+          "state": "not_defined",
+          "reason": "No source describes anything that must be true before this starts."
+        },
+        "resource": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Shelving team",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E003",
+                  "location": "00:15",
+                  "note": ""
+                }
+              ],
+              "kind": "execution_condition"
+            }
+          ]
+        },
+        "control": {
+          "state": "not_defined",
+          "reason": "No source says what governs when trolleys are collected, other than set times."
+        },
+        "time": {
+          "state": "described",
+          "items": [
+            {
+              "label": "Set collection times",
+              "tier": "evidenced",
+              "support": [
+                {
+                  "source": "E003",
+                  "location": "00:16",
+                  "note": "Trolleys are taken at set times."
+                }
+              ],
+              "timing": "clock"
+            }
+          ]
+        }
+      },
+      "open_items": [],
+      "rounds": [
+        {
+          "n": 1,
+          "proposal_summary": "Input, Output, Resource and a clock time from the interview.",
+          "analyst_said": "Right.",
+          "reflection": "Recorded that the set times are not stated anywhere, so the description names the condition only.",
+          "changes": "No change."
+        }
+      ]
+    }
+  ],
+  "proposed_functions": [
+    {
+      "id": "X01",
+      "name": "Provide competence in condition checking",
+      "from_function": "F02",
+      "from_aspect": "resource",
+      "label": "Competence to recognise damage",
+      "background": true,
+      "disposition": "send_back",
+      "reason": "The analyst wants this in the model. It needs a source before it can be described, and the list must change through verification."
+    }
+  ],
+  "orphans": [
+    {
+      "label": "Item presented at returns desk",
+      "kind": "no_producer",
+      "disposition": "outside_boundary",
+      "reason": "Borrowers returning items is outside the scope of the review."
+    },
+    {
+      "label": "Barcode scanner",
+      "kind": "no_producer",
+      "disposition": "assumed_stable",
+      "reason": "Equipment is assumed to work. The analyst has no reason to think otherwise."
+    },
+    {
+      "label": "Library management system available",
+      "kind": "no_producer",
+      "disposition": "assumed_stable",
+      "reason": "The system is assumed available during opening hours."
+    },
+    {
+      "label": "Returns desk procedure",
+      "kind": "no_producer",
+      "disposition": "assumed_stable",
+      "reason": "Issued by library management and assumed not to vary within the review."
+    },
+    {
+      "label": "Lending policy",
+      "kind": "no_producer",
+      "disposition": "assumed_stable",
+      "reason": "Issued by library management and assumed not to vary within the review."
+    },
+    {
+      "label": "Competence to recognise damage",
+      "kind": "no_producer",
+      "disposition": "proposed_function",
+      "reason": "The analyst wants how this competence is provided in the model.",
+      "proposed_function": "X01"
+    },
+    {
+      "label": "Trolleys",
+      "kind": "no_producer",
+      "disposition": "assumed_stable",
+      "reason": "Trolleys are assumed available."
+    },
+    {
+      "label": "Shelf position information",
+      "kind": "no_producer",
+      "disposition": "assumed_stable",
+      "reason": "Shelf marks are assumed correct. To revisit if shelving errors are found."
+    },
+    {
+      "label": "Shelving team",
+      "kind": "no_producer",
+      "disposition": "assumed_stable",
+      "reason": "Staffing of the shelving team is assumed stable for this review."
+    },
+    {
+      "label": "Item returned after due date",
+      "kind": "no_producer",
+      "disposition": "outside_boundary",
+      "reason": "The due date is set when the loan is made, which is outside the scope."
+    },
+    {
+      "label": "Email system",
+      "kind": "no_producer",
+      "disposition": "assumed_stable",
+      "reason": "Assumed available."
+    },
+    {
+      "label": "Item condition recorded",
+      "kind": "no_consumer",
+      "disposition": "outside_boundary",
+      "reason": "Damaged items are handled by a separate team (accepted limit G01)."
+    },
+    {
+      "label": "Items back on shelf",
+      "kind": "no_consumer",
+      "disposition": "accepted_edge",
+      "reason": "End of the process in scope."
+    },
+    {
+      "label": "Borrower informed of overdue item",
+      "kind": "no_consumer",
+      "disposition": "accepted_edge",
+      "reason": "End of the process in scope."
+    }
+  ],
+  "gate": {
+    "decision": "approved",
+    "date": "2026-10-29",
+    "note": "Approved by the analyst, with X01 returned to verification."
+  }
+}

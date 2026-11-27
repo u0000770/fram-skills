@@ -1,0 +1,19 @@
+{
+  "name": "fram-skills",
+  "displayName": "FRAM skills",
+  "version": "0.1.0",
+  "description": "Ten skills that take an analyst through a FRAM (Functional Resonance Analysis Method) analysis, from charter to consequences. Claude proposes, checks and records; the analyst decides.",
+  "author": {
+    "name": "u0000770"
+  },
+  "repository": "https://github.com/u0000770/fram-skills",
+  "keywords": [
+    "FRAM",
+    "functional resonance",
+    "resilience engineering",
+    "Safety-II",
+    "hazard identification",
+    "socio-technical systems"
+  ],
+  "license": "MIT"
+}

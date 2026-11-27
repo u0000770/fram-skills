@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRAM Book to Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical crosswalk shown to safety engineers
+   IDEA a traceability matrix from a standard to its implementation, as in a safety case
+   PICTURE book steps left, skills right, drawn links between them; select either side to trace it
+   COLOUR stone ground, white panels, black ink, brick for departures and the selection focus
+   TYPE Schibsted Grotesk 700 for names, Schibsted Grotesk 400 for text
+   LAYOUT laptop: crosswalk left, sticky detail panel right; phone: figures, crosswalk, then panel */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5b5650,#a8a097);--rule:light-dark(#cfcac3,#3a3530);--brick:light-dark(#c8371e,#ec6a4f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;max-width:26ch}
+.lede{margin:0;color:var(--mute);max-width:70ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:22px 0 24px}
+.figs div{padding:10px 12px 12px 0}
+.figs b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.1}
+.figs span{font-size:14px;color:var(--mute)}
+.figs .warn b{color:var(--brick)}
+.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.cross{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.heads,.grid{display:grid;grid-template-columns:minmax(0,.85fr) clamp(28px,7vw,88px) minmax(0,1.15fr)}
+.heads{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:8px}
+.heads span:last-child{grid-column:3}
+.grid{position:relative;row-gap:6px}
+.grid svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+button{font:inherit;color:inherit;text-align:left;cursor:pointer}
+.step{grid-column:1;border:1.5px solid var(--ink);background:var(--bg);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;transition:opacity .2s}
+.step small{font-size:13px;font-weight:700;color:var(--mute)}
+.step strong{font-size:16px;line-height:1.2}
+.step em{font-style:normal;font-size:13px;color:var(--mute)}
+.sk{grid-column:3;border:1px solid var(--rule);background:var(--panel);border-radius:8px;padding:8px 10px;min-height:54px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;transition:opacity .2s}
+.sk:hover,.step:hover{border-color:var(--ink)}
+.sk strong{display:block;font-size:15px;line-height:1.2}
+.sk span{display:block;font-size:13px;color:var(--mute)}
+.sk.plan{border-style:dashed;background:transparent}
+.sk.plan strong{color:var(--mute)}
+.badge{min-width:26px;height:26px;border-radius:13px;background:var(--brick);color:#fff;font-size:13px;display:grid;place-items:center;padding:0 7px}
+.gap{grid-column:1/4;height:8px}
+.dim{opacity:.3}
+.on{outline:2.5px solid var(--ink);outline-offset:1px}
+.step:focus-visible,.sk:focus-visible,.xc:focus-visible,.pill:focus-visible,.reset:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.lk{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.5;transition:opacity .2s}
+.lk.own{stroke-dasharray:6 4}
+.lk.plan{stroke:var(--mute);stroke-dasharray:2 4}
+.lk.sec{stroke-width:1.2}
+.nd{fill:var(--ink);opacity:.5}
+.nd.plan{fill:var(--mute)}
+.hl{opacity:1}
+.lk.hl{stroke-width:2.6}
+.off{opacity:.1}
+.xc{display:block;width:100%;margin-top:14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);padding:10px 12px}
+.xc strong{display:block}
+.xc span{font-size:14px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mute);margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.ls{width:28px;border-top:2px solid var(--ink)}
+.ld{width:28px;border-top:2px dashed var(--ink)}
+.lb{width:16px;height:16px;border-radius:8px;background:var(--brick)}
+.lp{width:22px;height:14px;border:1.5px dashed var(--mute);border-radius:4px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;position:sticky;top:16px}
+.panel h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
+.panel .meta{font-size:14px;color:var(--mute);margin:0 0 10px}
+.panel h3{font-size:14px;margin:14px 0 6px;padding-top:10px;border-top:1px solid var(--rule)}
+.panel h3.dep{color:var(--brick)}
+.panel ul{margin:0;padding-left:18px}
+.panel li{margin:4px 0;font-size:15px}
+.panel h3.dep+ul li::marker{color:var(--brick)}
+.note{font-size:14px;background:var(--bg);border-radius:6px;padding:8px 10px;margin:0 0 4px}
+.kv,.none{margin:0;font-size:15px}
+.none{color:var(--mute)}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;border:1.5px solid var(--ink);border-radius:20px;padding:1px 9px;margin-right:4px;white-space:nowrap}
+.chip.ok{background:var(--ink);color:var(--bg)}
+.chip.auto{border-color:var(--brick);color:var(--brick)}
+.chip.plan{border-style:dashed;color:var(--mute);border-color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--rule);background:var(--bg);border-radius:6px;padding:6px 10px;font-size:14px;font-weight:500;min-height:38px}
+.pill b{color:var(--brick);margin-left:6px}
+.reset{margin-top:16px;border:1px solid var(--rule);background:transparent;border-radius:6px;padding:8px 12px;font-size:14px;min-height:40px}
+.src{font-size:13px;color:var(--mute);margin:20px 0 0;max-width:92ch}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:600px){.step{padding:8px}.step strong,.sk strong{font-size:14px}.sk{padding:7px 8px}.badge{min-width:22px;height:22px;font-size:12px}.cross{padding:12px}}
+@media(prefers-reduced-motion:reduce){.step,.sk,.lk{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>The skills follow the book's five steps, and say where they go beyond it</h1>
+<p class="lede">Hollnagel (2012), <i>FRAM: The Functional Resonance Analysis Method</i>, traced to the Claude skills built so far. Select a step or a skill to see what comes from the book, what the skill adds, and where it departs.</p>
+<div class="figs" id="figs"></div>
+<div class="main">
+<section class="cross" aria-label="Crosswalk from the book to the skills">
+<div class="heads"><span>The book: Hollnagel (2012)</span><span>The skills</span></div>
+<div class="grid" id="grid"><svg id="links" aria-hidden="true"></svg></div>
+<button class="xc" id="xc" aria-pressed="false"><strong>Added by the skills, not in the book</strong><span>Gates, decision log, check scripts, evidence register, versioned files, blind second passes</span></button>
+<div class="legend"><span><i class="ls"></i>Book sets out the method</span><span><i class="ld"></i>Book gives no procedure: the skill's own</span><span><i class="lb"></i>Stated departures or own rules</span><span><i class="lp"></i>Planned, not built</span></div>
+</section>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+<p class="src">Sources: Hollnagel (2012) and the skills’ own instruction files. Chapter and table numbers are those each skill cites. Departure counts are the items each skill states in its own outputs; for screening, its statement that its ranking rules are its own heuristic.</p>
+</div>
+<script>
+{
+const STEPS=[
+{id:'s0',n:'Step 0',name:'Purpose and scope',ref:'Step 0',
+ asks:['Determine the purpose and scope of the analysis.','Four purposes: investigate an incident, assess risk, understand everyday performance, assess a change.'],
+ beyond:['The charter is kept as a versioned file under change control, with a sponsor gate.'],gaps:[]},
+{id:'s1',n:'Step 1',name:'Identify and describe the functions',ref:'Chapter 5',
+ asks:['Describe the system as functions, not components.','Describe each function through six aspects: Input, Output, Precondition, Resource, Control, Time.','Separate foreground from background functions.','Functions are coupled where one Output becomes another function’s aspect.'],
+ beyond:['An evidence register behind every function.','A separate checking step (verification) before the list is described.'],gaps:[]},
+{id:'s2',n:'Step 2',name:'Identify the variability',ref:'Chapter 6',
+ asks:['Characterise potential variability first, then actual variability in instances.','Classify each function as technological, human or organisational.','Look for internal and external sources (Tables 6.1, 6.2); upstream sources come from other functions.','Simple solution: timing and precision guide words, judged by what each receiver needs.','Default likelihood assessments by function type (Tables 6.1 to 6.4).','Elaborate solution, including wrong object (Table 6.5).','Consider background as well as foreground functions.'],
+ beyond:['A screening heuristic to choose which functions to study first.','Plausible or not plausible only, in place of the default likelihoods.'],gaps:[]},
+{id:'s3',n:'Step 3',name:'Aggregate the variability',ref:'Chapter 7',
+ asks:['Study the model through instantiations: the model as it runs on one occasion.','Follow variability along the couplings with the upstream-downstream tables (Tables 7.1 to 7.5).','Look for functional resonance.'],
+ beyond:['How to choose instances, decide actual variability and combine effects at a function: the skills supply their own rules.'],
+ gaps:['The guided version of aggregation, where the analyst judges each step, is planned but not built.']},
+{id:'s4',n:'Step 4',name:'Consequences of the analysis',ref:'Chapter 8',
+ asks:['Manage variability, mainly by damping, rather than eliminating it.','Conventional responses: elimination, prevention, protection, facilitation.','Monitoring: knowing the current state and having a means to intervene.'],
+ beyond:['The book prescribes no output for this step; the story structure is the skill’s own.'],
+ gaps:['A report generator to assemble the final report is planned but not built.']}
+];
+const SK=[
+{id:'charter',name:'Charter',code:'fram-charter',tag:'Agreed purpose, questions and scope',links:[{s:'s0',k:'book'}],
+ book:['Determine the purpose and scope of the analysis (Step 0).','The four purposes the book names: incident, risk, everyday performance, change.'],
+ own:['The analyst answers the open questions before Claude gives any view, to avoid anchoring.','A challenge pass marks each issue blocking or non-blocking.','A reader-facing charter with a two-part gate: analyst, then sponsor.','Change control once the charter is accepted.'],
+ dep:[],gate:'G0: charter accepted by the analyst, then the sponsor',out:'charter.md, decision-log.md'},
+{id:'discovery',name:'Discovery',code:'fram-function-discovery',tag:'Evidence in, prototype function list out',links:[{s:'s1',k:'book'}],
+ book:['Identify the functions (the first half of Step 1).'],
+ own:['The analyst lists the expected activities before Claude lists anything.','An evidence register: how work is meant to be done or is done, its origin, personal data checked first.','Every function tied to a source; Claude’s inferences kept apart and reported as gaps.','Each gap is filled, accepted with a reason, or scoped out.'],
+ dep:[],gate:'Checkpoint: prototype accepted for checking',out:'evidence-register.json, prototype-functions.json'},
+{id:'verification',name:'Verification',code:'fram-function-verification',tag:'Checks and approves the function list',links:[{s:'s1',k:'own'}],
+ book:['Works on the Step 1 list of functions. Checking the list this way is not a separate step in the book.'],
+ own:['Checks traceability, duplicates and merges, contradictions and scope coverage.','A second pass rebuilds the list blind; it counts as independent only if a separate agent runs it.','Only the analyst validates: a function can be verified but not validated.','The analyst approves, rejects or holds each function.'],
+ dep:[],gate:'G2: function list approved',out:'function-list.json'},
+{id:'description',name:'Description',code:'fram-function-description',tag:'Six aspects for each function',links:[{s:'s1',k:'book'}],
+ book:['Describe each function through the six aspects (Chapter 5).','Borderline Input or Precondition, and Resource or condition, choices are flagged with the chapter’s own test.'],
+ own:['One function at a time: Claude proposes all six aspects and the analyst gives feedback until they say it is complete.','Each aspect is described, not defined initially, assumed stable, or not applicable. Gaps are never filled in.','A closing pass on state names that occur for one function only.'],
+ dep:[],gate:'Descriptions accepted',out:'function-descriptions.json'},
+{id:'network',name:'Network diagram',code:'fram-network-diagram',tag:'Couplings, diagram and FMV file',links:[{s:'s1',k:'book'}],
+ book:['Functions are coupled where an Output becomes another function’s Input, Precondition, Resource, Control or Time.'],
+ own:['Couplings found by matching state names, never invented.','A plain summary of loose ends and why they are unconnected.','Exports to an HTML hexagon diagram and an FMV (.xfmv) project file.'],
+ dep:[],gate:'No gate: the analyst decides when the network is complete',out:'Coupling table, diagram, .xfmv file'},
+{id:'screening',name:'Screening',code:'fram-variability-screening',tag:'Which functions to study first',links:[{s:'s2',k:'own'},{s:'s3',k:'own'}],
+ book:['Variability is characterised for foreground functions and studied through instantiations (Steps 2 and 3).'],
+ own:['Structure scores: fan-out, gate, convergence, long reach (S1 to S4).','Potential scores such as judgement as the Control, or time pressure (V1 to V6).','A Must, Should, Could, Would worklist; the analyst may move any function, with a reason.'],
+ dep:['The ranking rules are the skill’s own screening heuristic, not FRAM doctrine. The book gives no rule for ranking functions.'],
+ gate:'G2a: worklist agreed',out:'variability-worklist.json'},
+{id:'pv',name:'Potential variability',code:'fram-potential-variability',tag:'Guide words for every Output',links:[{s:'s2',k:'book'}],
+ book:['Characterise potential variability before any scenario (Chapter 6).','Classify each function as technological, human or organisational.','Internal and external sources (Tables 6.1, 6.2); upstream sources handed to Step 3.','All seven simple guide words for every Output and receiver, judged by what the receiver needs.','Elaborate guide words, including wrong object, when the analyst asks for a closer look.','Transmission proposed as a function where an Output can arrive late in transit.'],
+ own:['A checklist of functions to study, pre-filled from the screening worklist.','A missing-information prompt: does this function have what it needs?','A background safety net: a cause reaching an excluded function is put back to the analyst.'],
+ dep:['Plausible or not plausible only: the book’s default likelihoods (Tables 6.1 to 6.4) are not used.','Excluding a background function is recorded as a departure whenever it happens.'],
+ gate:'G4: potential variability accepted',out:'potential-variability.json'},
+{id:'instantiation',name:'Instantiation',code:'fram-instantiation',tag:'The instances to study',links:[{s:'s3',k:'own'}],
+ book:['An instantiation is the model as it runs on one occasion: which functions run, which couplings are live, in what order.'],
+ own:['Claude proposes candidate instances from the model’s switches and loops; the analyst picks, edits, adds or drops.','A baseline instance is required, and the others are compared with it.','Conditions are written as circumstances, not effects.','Unstudied functions on the path are shown as unknown, not stable.'],
+ dep:['The book gives no procedure for choosing which instances to study.'],
+ gate:'G5: instances agreed',out:'instantiations.json'},
+{id:'aggregation',name:'Aggregation',code:'fram-aggregation-auto',tag:'Propagation and resonance, automatic',auto:true,links:[{s:'s3',k:'book'},{s:'s2',k:'book'}],
+ book:['Upstream-downstream coupling effects, Tables 7.1 to 7.5 (Chapter 7).','Potential versus actual variability (Chapter 6).','Damping (Chapter 8).'],
+ own:['Claude makes every judgement in one pass; the analyst reviews once, at the end.','Every file says UNREVIEWED until the analyst\u2019s gate decision.','Reports resonance, amplifying chains, loops, dampers and unknown breaks, per instance and in a summary.'],
+ dep:['Claude selects which plausible variation becomes actual on each coupling.','Effects combine as “worst incoming wins”.','An acceptable Output counts as no change, following Chapter 7 rather than Chapter 6.','A Resource arriving too early counts as no change.','A too-early Input damps only when the receiver was waiting for it.','An unstudied function is unknown, and passes amplification on undamped.','Resonance means two or more separate amplifying routes meeting at one function.','Elaborate guide words are listed for review, not propagated.'],
+ gate:'G6: one review of the whole set, at the end',out:'A report per instance, and a summary'},
+{id:'guided',name:'Aggregation, guided',code:'fram-aggregation-guided',tag:'Planned, not built',plan:true,links:[{s:'s3',k:'plan'}],
+ book:[],own:['The guided counterpart, where the analyst judges each step as the analysis goes.'],
+ dep:[],gate:'',out:''},
+{id:'consequences',name:'Consequences',code:'fram-consequences',tag:'Monitoring, damping and responses',links:[{s:'s4',k:'book'}],
+ book:['Manage variability mainly by damping rather than eliminating it (Chapter 8).','Conventional responses: elimination, prevention, protection, facilitation.','Monitoring: knowing the current state and having a means to intervene.'],
+ own:['A five-part story: problems, when they arise, monitoring, damping, then other remedies.','Every response has a proposed owner, a success measure and its possible side effects.','Owners stay proposed until the analyst confirms them.'],
+ dep:['The book prescribes no output for Step 4; the story structure is the skill’s own.','Monitoring and damping come before the conventional responses.','Monitoring is judged as visibility, comprehension and controllability.','Remedies run from least to most disruptive; the book lists elimination first.','Problems are ranked by the charter’s test of significance, then by recurrence.','Qualitative only: no scores or likelihoods.'],
+ gate:'G7: story agreed',out:'consequences.json, the story'}
+];
+const XC={items:['A human gate at the end of every skill: Claude proposes, the analyst decides.','One append-only decision log: what the AI proposed, what the analyst decided, and the reason given.','Deterministic check scripts that refuse a gate while anything is not ready.','An evidence register: every function traced to a source, with personal data checked first.','Versioned files in one analysis folder, handed from skill to skill.','Second passes labelled independent only when a separate agent runs them blind.'],
+ plan:['A report generator that assembles the final report from the charter and the accepted outputs.','An assurance record: what the AI did, what the analyst decided, how much rests on evidence.','A navigator that reads the analysis folder and recommends the next skill.']};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const grid=$('grid'),svg=$('links'),panel=$('panel'),xcBtn=$('xc');
+const stepEl={},skEl={};
+const byId=id=>SK.find(k=>k.id===id);
+const stepOf=id=>STEPS.find(s=>s.id===id);
+const metaOf=k=>k.tag;
+let sel={type:'none',id:null};
+
+const totalDep=SK.reduce((a,k)=>a+k.dep.length,0);
+const figs=[[STEPS.length,'book steps, 0 to 4',''],[SK.filter(k=>!k.plan).length,'skills built',''],[totalDep,'stated departures or own rules','warn'],[XC.plan.length+SK.filter(k=>k.plan).length,'planned, not built','']];
+$('figs').innerHTML=figs.map(f=>`<div class="${f[2]}"><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('');
+
+let row=1;
+STEPS.forEach((s,gi)=>{
+  const items=SK.filter(k=>k.links[0].s===s.id);
+  if(gi>0){const d=document.createElement('div');d.className='gap';d.style.gridRow=String(row);grid.appendChild(d);row++;}
+  const start=row;
+  items.forEach(k=>{
+    const b=document.createElement('button');
+    b.className='sk'+(k.plan?' plan':'');
+    b.style.gridRow=String(row);
+    b.setAttribute('aria-pressed','false');
+    b.innerHTML=`<div><strong>${esc(k.name)}</strong><span>${esc(metaOf(k))}</span></div>`+(k.dep.length?`<b class="badge" aria-label="${k.dep.length} stated departures or own rules">${k.dep.length}</b>`:'');
+    b.addEventListener('click',()=>select('skill',k.id,true));
+    grid.appendChild(b);skEl[k.id]=b;row++;
+  });
+  const sb=document.createElement('button');
+  sb.className='step';
+  sb.style.gridRow=`${start} / span ${items.length}`;
+  sb.setAttribute('aria-pressed','false');
+  sb.innerHTML=`<small>${esc(s.n)}</small><strong>${esc(s.name)}</strong>`+(s.ref!==s.n?`<em>${esc(s.ref)}</em>`:'');
+  sb.addEventListener('click',()=>select('step',s.id,true));
+  grid.appendChild(sb);stepEl[s.id]=sb;
+});
+xcBtn.addEventListener('click',()=>select('x',null,true));
+
+const draw=()=>{
+  const g=grid.getBoundingClientRect();
+  let h='';
+  SK.forEach(k=>k.links.forEach((l,i)=>{
+    const b=stepEl[l.s].getBoundingClientRect(),e=skEl[k.id].getBoundingClientRect();
+    const x1=b.right-g.left,x2=e.left-g.left,y2=e.top+e.height/2-g.top;
+    const y1=Math.min(Math.max(y2,b.top-g.top+14),b.bottom-g.top-14);
+    const dx=(x2-x1)*.55;
+    h+=`<path class="lk ${l.k}${i?' sec':''}" data-k="${k.id}" data-s="${l.s}" d="M${x1} ${y1}C${x1+dx} ${y1} ${x2-dx} ${y2} ${x2} ${y2}"/>`;
+    h+=`<circle class="nd ${l.k}" data-k="${k.id}" data-s="${l.s}" cx="${x1}" cy="${y1}" r="3"/><circle class="nd ${l.k}" data-k="${k.id}" data-s="${l.s}" cx="${x2}" cy="${y2}" r="3"/>`;
+  }));
+  svg.innerHTML=h;
+  mark();
+};
+
+const mark=()=>{
+  const t=sel.type,id=sel.id,rs=new Set(),rt=new Set();
+  if(t==='skill'){rs.add(id);byId(id).links.forEach(l=>rt.add(l.s));}
+  if(t==='step'){rt.add(id);SK.forEach(k=>{if(k.links.some(l=>l.s===id))rs.add(k.id);});}
+  const any=t==='skill'||t==='step';
+  for(const [sid,el] of Object.entries(stepEl)){const me=t==='step'&&sid===id;el.classList.toggle('dim',any&&!rt.has(sid));el.classList.toggle('on',me);el.setAttribute('aria-pressed',String(me));}
+  for(const [kid,el] of Object.entries(skEl)){const me=t==='skill'&&kid===id;el.classList.toggle('dim',any&&!rs.has(kid));el.classList.toggle('on',me);el.setAttribute('aria-pressed',String(me));}
+  svg.querySelectorAll('[data-k]').forEach(p=>{const hit=t==='skill'?p.dataset.k===id:t==='step'?p.dataset.s===id:false;p.classList.toggle('hl',any&&hit);p.classList.toggle('off',any&&!hit);});
+  xcBtn.classList.toggle('on',t==='x');xcBtn.setAttribute('aria-pressed',String(t==='x'));
+};
+
+const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const pill=(t,id,label,n)=>`<button class="pill" data-go="${t}:${id}">${esc(label)}${n?`<b>${n}</b>`:''}</button>`;
+const back='<button class="reset" data-go="none:">Back to the overview</button>';
+const chips=k=>k.plan?'<span class="chip plan">Planned</span>':(k.auto?'<span class="chip auto">Automatic</span>':'');
+
+const views={
+  none:()=>`<h2>Trace the book into the skills</h2><p class="meta">Select any step or skill. Press Esc to come back here.</p>`+
+    `<h3>How to read the links</h3>`+list(['A solid link: the book sets out the method for that step, and the skill follows it.','A dashed link: the book names the step but gives no procedure, so the skill’s procedure is its own.','A red number: how many departures or own rules the skill states in its outputs.'])+
+    `<h3>Where the skills go furthest beyond the book</h3><div class="pills">${SK.filter(k=>k.dep.length).sort((a,b)=>b.dep.length-a.dep.length).map(k=>pill('skill',k.id,k.name,k.dep.length)).join('')}</div>`,
+  step:s=>`<h2>${esc(s.n)}: ${esc(s.name)}</h2><p class="meta">Hollnagel (2012), ${esc(s.ref)}</p>`+
+    `<h3>What the book asks</h3>`+list(s.asks)+
+    `<h3>Carried out by</h3><div class="pills">${SK.filter(k=>k.links.some(l=>l.s===s.id)).map(k=>pill('skill',k.id,k.name,k.dep.length)).join('')}</div>`+
+    (s.beyond.length?`<h3>Where the skills go beyond the book</h3>`+list(s.beyond):'')+
+    (s.gaps.length?`<h3>Not built yet</h3>`+list(s.gaps):'')+back,
+  skill:k=>`<h2>${esc(k.name)}</h2><p class="meta">${chips(k)} ${esc(k.code)}</p>`+
+    (k.note?`<p class="note">${esc(k.note)}</p>`:'')+
+    `<h3>Book step</h3><div class="pills">${k.links.map(l=>pill('step',l.s,stepOf(l.s).n+': '+stepOf(l.s).name)).join('')}</div>`+
+    (k.book.length?`<h3>From the book</h3>`+list(k.book):'')+
+    `<h3>The skill’s own</h3>`+list(k.own)+
+    (k.plan?'':(k.dep.length?`<h3 class="dep">Stated departures or own rules (${k.dep.length})</h3>`+list(k.dep):`<h3>Stated departures</h3><p class="none">None stated.</p>`)+
+    `<h3>Gate and output</h3><p class="kv"><b>Gate:</b> ${esc(k.gate)}<br><b>Hands on:</b> ${esc(k.out)}</p>`)+back,
+  x:()=>`<h2>Added by the skills, not in the book</h2><p class="meta">The scaffolding that makes the analysis auditable.</p>`+list(XC.items)+`<h3>Planned, not built</h3>`+list(XC.plan)+back
+};
+
+const render=()=>{
+  const t=sel.type;
+  panel.innerHTML=t==='skill'?views.skill(byId(sel.id)):t==='step'?views.step(stepOf(sel.id)):t==='x'?views.x():views.none();
+};
+
+const narrow=matchMedia('(max-width:900px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+function select(t,id,fromFig){
+  sel=(t==='none'||(sel.type===t&&sel.id===id&&fromFig))?{type:'none',id:null}:{type:t,id};
+  mark();render();
+  if(fromFig&&narrow.matches&&sel.type!=='none')panel.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});
+}
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const [t,id]=b.dataset.go.split(':');select(t,id||null,false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')select('none',null,false);});
+
+render();
+const ro=new ResizeObserver(()=>draw());
+ro.observe(grid);
+if(document.fonts)document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>

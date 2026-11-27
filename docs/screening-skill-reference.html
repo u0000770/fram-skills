@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screening Skill Reference</title>
+<style>
+/* VOICE work: a plain reference sheet, read and re-read
+   IDEA a well-set technical memo
+   PICTURE none: the tables are the content
+   COLOUR white, near-black ink, one brick accent for the handoff file
+   TYPE system sans, so it works offline
+   LAYOUT one reading column, tables full column width, scrolling sideways on small screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161514);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5b5650,#a8a097);--rule:light-dark(#d9d5cf,#34302c);--head:light-dark(#f3f1ee,#201e1c);--brick:light-dark(#c8371e,#ec6a4f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 28px}
+h2{font-size:22px;line-height:1.2;margin:36px 0 10px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:20px 0 6px}
+p,ul{max-width:72ch}
+ul{padding-left:20px;margin:8px 0}
+li{margin:4px 0}
+code{font:14px/1.4 ui-monospace,'SF Mono',Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{background:var(--head);font-size:14px}
+td:nth-child(2){white-space:nowrap}
+td:first-child{min-width:200px}
+td:first-child code{overflow-wrap:normal;word-break:normal}
+.key td:first-child{border-left:3px solid var(--brick)}
+.flow td{white-space:normal}
+.note{border-left:3px solid var(--rule);padding:4px 0 4px 14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>Screening: context, inputs and outputs</h1>
+<p class="sub"><code>fram-variability-screening</code>, a FRAM skill used before Step 2</p>
+
+<h2>Purpose</h2>
+<p>A FRAM model usually has more functions than an analyst can study in depth, and choosing where to start by feel hides the choice. Screening makes that choice visible:</p>
+<ul>
+<li>It scores each function on how far its variability would travel (<b>structure</b>) and how likely it is to vary (<b>potential</b>).</li>
+<li>It applies stated rules and proposes an ordered <b>Must / Should / Could / Would</b> list.</li>
+<li>The analyst checks every entry and may move any function, giving a reason.</li>
+</ul>
+<p>The agreed list becomes the work plan for Step 2.</p>
+<ul>
+<li><b>Relationship to the book:</b> this step is not in Hollnagel (2012). The book says variability is characterised for foreground functions and studied through instantiations, but it gives no rule for ranking functions. The ranking rules are the skill's own screening heuristic, and every output says so.</li>
+<li><b>What it does not do:</b> it does not characterise variability or aggregate it. Its "likely phenotypes" are only prompts for the next step.</li>
+</ul>
+
+<h2>Where it sits</h2>
+<div class="scroll"><table class="flow">
+<thead><tr><th>Before it</th><th>Screening</th><th>After it</th></tr></thead>
+<tbody><tr><td>Charter → Discovery → Verification → Description → Network diagram</td><td>Agrees which functions to study first</td><td>Potential variability, then instantiation and consequences</td></tr></tbody>
+</table></div>
+<p>Its files live in <code>FRAM-&lt;name&gt;/05-screening/</code>, inside the one folder that holds the whole analysis.</p>
+
+<h2>Inputs</h2>
+<div class="scroll"><table>
+<thead><tr><th>Input</th><th>File type</th><th>Produced by</th><th>Needed?</th><th>What screening uses it for</th></tr></thead>
+<tbody>
+<tr><td>Network model: <code>html-model.json</code> or <code>network-model.json</code>, or the network HTML page</td><td>JSON or HTML</td><td>Network diagram</td><td>One network source is required</td><td>The couplings: who feeds whom, and as which aspect</td></tr>
+<tr><td>…or <code>function-descriptions.json</code> + <code>function-list.json</code> instead</td><td>JSON</td><td>Description, Verification</td><td>Alternative network source</td><td>The script finds the couplings itself, using the network skill's matching rule</td></tr>
+<tr><td>Direction: <b>forward</b> (prospective) or <b>backward</b> (retrospective, from a named outcome function)</td><td>Analyst's answer</td><td>Asked, or taken from the charter's purpose</td><td>Required</td><td>Where the screen starts and the order of the list</td></tr>
+<tr><td><code>charter.md</code></td><td>Markdown</td><td>Charter</td><td>Optional</td><td>Purpose sets the direction; the questions point to the outcome; the deadline and resources set how many functions can be studied</td></tr>
+<tr><td><code>function-list.json</code></td><td>JSON</td><td>Verification</td><td>Optional</td><td>Who performs each function (many people, human / organisational / technological), and whether it is foreground or background</td></tr>
+<tr><td><code>function-descriptions.json</code></td><td>JSON</td><td>Description</td><td>Optional</td><td>Control wording (judgement, coordination), Time items (time pressure), gaps, and items that were only inferred</td></tr>
+<tr><td><code>evidence-register.json</code></td><td>JSON</td><td>Discovery</td><td>Optional</td><td>Which functions rest only on how work is <i>meant</i> to be done, or on a single source</td></tr>
+<tr><td>Network <code>summary.md</code></td><td>Markdown</td><td>Network diagram</td><td>Optional</td><td>How each coupling was found; loose ends judged as boundary or gap</td></tr>
+<tr><td><code>decision-log.md</code></td><td>Markdown</td><td>All skills</td><td>Optional</td><td>Earlier decisions, so they are not asked again</td></tr>
+<tr><td>The analyst, at run time</td><td>Conversation</td><td>—</td><td>Asked</td><td>Their own expectations, given first; the scenario; how to treat gaps; time windows; thresholds; how many functions they have time to study; any records of how the work actually varies</td></tr>
+</tbody>
+</table></div>
+<p class="note">With only the minimum (a network source and a direction), the output is labelled <b>"structure-led: potential features proposed from wording, not confirmed from evidence"</b>.</p>
+
+<h2>Outputs</h2>
+<div class="scroll"><table>
+<thead><tr><th>File</th><th>Type</th><th>Purpose</th><th>Read by</th></tr></thead>
+<tbody>
+<tr class="key"><td><code>variability-worklist.json</code></td><td>JSON</td><td><b>The handoff.</b> The agreed, ordered list. For each function: tier, reasons, scores, reach, likely phenotypes, dampers and confidence notes, plus the scenario, the rules used and the gate decision</td><td>Potential variability (order, pre-ticked checklist, starting prompts, dampers); instantiation (scenario); consequences (dampers named at screening)</td></tr>
+<tr><td><code>variability-worklist.md</code></td><td>Markdown</td><td>The same list, readable by people</td><td>The analyst, reviewers</td></tr>
+<tr><td><code>screening-summary.md</code></td><td>Markdown</td><td>Plain-language summary for someone who has never seen the skill: the agreed list, the reasons, what is set aside and why, the assumptions, and changes needed in the model</td><td>Sponsor, reviewers</td></tr>
+<tr><td><code>decision-log.md</code> (shared, append only)</td><td>Markdown table</td><td>AI proposed · Human decision · Reason given, under the "Gate G2a" heading</td><td>Every later skill, auditors</td></tr>
+<tr><td><code>windows.json</code></td><td>JSON</td><td>Time windows the analyst confirmed (e.g. hand-in to hand-in + 20 days)</td><td>Screening itself</td></tr>
+<tr><td><code>screen-model.json</code>, <code>structure.json</code>, <code>hints.json</code>, <code>scores.json</code></td><td>JSON</td><td>Working files: the model as read, the computed structure, what the script can see, and Claude's proposals with the analyst's accept or move decisions</td><td>Screening itself; the audit trail</td></tr>
+<tr><td><code>screen_tools.py</code></td><td>Python (standard library only)</td><td>The deterministic script that computes structure, applies the rules and checks the gate. Kept beside the analysis folder, never inside it</td><td>—</td></tr>
+</tbody>
+</table></div>
+<p class="note">Input files are never edited. Problems found in them go to a "changes for the model owner" list in the summary.</p>
+
+<h2>How it decides</h2>
+<h3>Structure (computed, so it isn't argued with)</h3>
+<ul>
+<li><b>S1 Fan-out:</b> the function feeds two or more others.</li>
+<li><b>S2 Gate:</b> its Output is a Precondition elsewhere.</li>
+<li><b>S3 Convergence:</b> it receives from two or more functions.</li>
+<li><b>S4 Long reach:</b> its Output is used several cycles later.</li>
+<li><b>Reach:</b> how many functions lie downstream.</li>
+</ul>
+<h3>Potential (proposed, each with a stated basis)</h3>
+<ul>
+<li><b>V1:</b> judgement as the Control.</li>
+<li><b>V2:</b> many people carry it out.</li>
+<li><b>V3:</b> time pressure.</li>
+<li><b>V4:</b> several people must coordinate.</li>
+<li><b>V5:</b> an Input or Precondition is still a gap.</li>
+<li><b>V6:</b> the model looks wrong here.</li>
+<li>A code that rests only on Claude's assumption doesn't count until the analyst confirms it.</li>
+</ul>
+<h3>Tiers</h3>
+<ul>
+<li><b>Must:</b> passes all three tests (has an S code, reach of 3 or more, has a counted V code) and either acts as a gate (S2) or has two or more S codes.</li>
+<li><b>Should:</b> passes all three tests otherwise.</li>
+<li><b>Could:</b> fails one test but has two or more V codes.</li>
+<li><b>Would:</b> everything else.</li>
+<li><b>Parked:</b> the function is first in order only because nothing produces its Input, or it never runs.</li>
+</ul>
+
+<h2>The human-first part</h2>
+<ul>
+<li>Before anything computed is shown, the analyst says which functions they expect to vary most.</li>
+<li>That answer is later compared with the computed list.</li>
+<li>The check script won't accept "agreed" while any function is still pending.</li>
+</ul>
+</main>
+</body>
+</html>
